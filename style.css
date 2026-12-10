@@ -42,6 +42,26 @@ nav a {
     text-decoration: none;
 }
 
+/* Hamburger button (hidden on desktop) */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid white;
+    color: white;
+    font-size: 24px;
+    line-height: 1;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+nav a:focus-visible,
+.menu-toggle:focus-visible,
+.filter-btn:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 3px;
+}
+
 /* Sections */
 section {
     padding: 70px 8%;
@@ -93,6 +113,33 @@ section {
     background-color: #f4f6f9;
 }
 
+/* Filter buttons */
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.filter-btn {
+    padding: 8px 18px;
+    border: 2px solid #2563eb;
+    background-color: white;
+    color: #2563eb;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.filter-btn:hover {
+    background-color: #dbeafe;
+}
+
+.filter-btn.active {
+    background-color: #2563eb;
+    color: white;
+}
+
 .project-container {
     display: flex;
     gap: 20px;
@@ -110,6 +157,36 @@ section {
 
 .project-card:hover {
     transform: translateY(-4px);
+}
+
+.project-card h3 {
+    margin-bottom: 10px;
+}
+
+.project-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.project-tags li {
+    background-color: #dbeafe;
+    color: #172554;
+    font-size: 13px;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.project-link {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.project-note,
+.no-projects {
+    color: #666;
 }
 
 /* Contact */
@@ -130,16 +207,52 @@ footer {
 }
 
 /* Responsive Design */
-@media (max-width: 600px) {
+
+/* Tablet and below: show the hamburger menu */
+@media (max-width: 768px) {
     nav {
-        flex-direction: column;
-        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
     }
 
     nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        margin-top: 15px;
+    }
+
+    nav ul.open {
+        display: flex;
+    }
+
+    nav ul li a {
+        display: block;
+        padding: 12px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+}
+
+/* Phones: stack project cards in one column */
+@media (max-width: 600px) {
+    .project-container {
+        flex-direction: column;
+    }
+
+    .project-card {
+        flex: none;
+    }
+
+    #home {
+        padding: 70px 6%;
     }
 
     #home h1 {

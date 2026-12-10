@@ -18,7 +18,12 @@
         <nav>
             <h2>Subhash.</h2>
 
-            <ul>
+            <!-- Hamburger button (visible on mobile only) -->
+            <button class="menu-toggle" id="menu-toggle" type="button"
+                    aria-label="Open menu" aria-expanded="false"
+                    aria-controls="nav-links">&#9776;</button>
+
+            <ul id="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
@@ -71,34 +76,16 @@
         <section id="projects">
             <h2>My Projects</h2>
 
-            <div class="project-container">
-
-                <article class="project-card">
-                    <h3>Personal Portfolio</h3>
-                    <p>
-                        A personal website created using HTML
-                        and CSS to showcase my skills and profile.
-                    </p>
-                </article>
-
-                <article class="project-card">
-                    <h3>Disaster Preparedness System</h3>
-                    <p>
-                        An educational project concept to help
-                        students learn disaster preparedness
-                        and emergency response.
-                    </p>
-                </article>
-
-                <article class="project-card">
-                    <h3>Python Learning Projects</h3>
-                    <p>
-                        Small programming exercises created
-                        while learning Python fundamentals.
-                    </p>
-                </article>
-
+            <!-- Filter buttons -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" type="button" data-filter="All">All</button>
+                <button class="filter-btn" type="button" data-filter="HTML/CSS">HTML/CSS</button>
+                <button class="filter-btn" type="button" data-filter="JavaScript">JavaScript</button>
+                <button class="filter-btn" type="button" data-filter="Python">Python</button>
             </div>
+
+            <!-- Project cards are created by script.js -->
+            <div class="project-container" id="project-container"></div>
         </section>
 
         <!-- Contact Section -->
@@ -117,7 +104,18 @@
                 </a>
             </p>
 
-            <p>Email: Add your email address here</p>
+            
+
+
+<p>
+  Email:
+  <a href="mailto:subhashvaradharajan28@gmail.com">
+    Send Me an Email
+  </a>
+</p>
+
+
+
         </section>
 
     </main>
@@ -127,6 +125,7 @@
         <p>© 2026 Subhash V. All Rights Reserved.</p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
 
