@@ -1,48 +1,103 @@
 
-/* Basic Reset */
+/* =====================================
+   1. THEME VARIABLES
+===================================== */
+
+:root {
+    --bg: #f4f7fc;
+    --surface: #ffffff;
+    --surface-alt: #eaf1ff;
+    --text: #172033;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --border: #e2e8f0;
+    --header: #101c36;
+    --shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+}
+
+body.dark-mode {
+    --bg: #0b1220;
+    --surface: #111c30;
+    --surface-alt: #192945;
+    --text: #e5edf9;
+    --muted: #a5b4c8;
+    --primary: #60a5fa;
+    --primary-hover: #93c5fd;
+    --border: #263750;
+    --header: #080e1b;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* =====================================
+   2. BASIC RESET
+===================================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Website Styling */
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f6f9;
-    color: #333;
-    line-height: 1.6;
+html {
+    scroll-behavior: smooth;
 }
 
-/* Header */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+}
+
+a {
+    transition: color 0.3s, background 0.3s;
+}
+
+/* =====================================
+   3. HEADER AND NAVIGATION
+===================================== */
+
 header {
-    background-color: #172554;
+    background: var(--header);
     color: white;
-    padding: 20px 8%;
+    padding: 18px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
 }
 
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
 }
 
 nav h2 {
     font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
 }
 
 nav ul {
     display: flex;
     list-style: none;
-    gap: 25px;
+    gap: 28px;
 }
 
 nav a {
-    color: white;
+    color: #e2e8f0;
     text-decoration: none;
+    font-weight: 600;
 }
 
-/* Hamburger button (hidden on desktop) */
+nav a:hover {
+    color: #60a5fa;
+}
+
 .menu-toggle {
     display: none;
     background: none;
@@ -55,108 +110,182 @@ nav a {
     cursor: pointer;
 }
 
+/* Theme toggle button */
+
+.theme-toggle {
+    background: #263956;
+    color: white;
+    border: 1px solid #52647e;
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.theme-toggle:hover {
+    background: #36547c;
+}
+
+/* Keyboard focus */
+
 nav a:focus-visible,
-.menu-toggle:focus-visible,
-.filter-btn:focus-visible {
+button:focus-visible,
+.filter-btn:focus-visible,
+a:focus-visible {
     outline: 3px solid #f59e0b;
     outline-offset: 3px;
 }
 
-/* Sections */
+/* =====================================
+   4. GENERAL SECTIONS
+===================================== */
+
 section {
-    padding: 70px 8%;
+    padding: 75px 8%;
+    scroll-margin-top: 85px;
 }
 
+section h2 {
+    font-size: 32px;
+    margin-bottom: 22px;
+    letter-spacing: -0.5px;
+}
+
+section p {
+    color: var(--muted);
+}
+
+/* =====================================
+   5. HOME / HERO SECTION
+===================================== */
+
 #home {
-    background-color: #dbeafe;
+    background: linear-gradient(135deg, #dbeafe, #eff6ff, #e0e7ff);
     text-align: center;
-    padding: 100px 8%;
+    padding: 115px 8%;
+}
+
+body.dark-mode #home {
+    background: linear-gradient(135deg, #142849, #101c36, #172554);
 }
 
 #home h1 {
-    font-size: 42px;
+    font-size: clamp(34px, 5vw, 52px);
     color: #172554;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+body.dark-mode #home h1 {
+    color: #eff6ff;
 }
 
 #home h2 {
     margin: 15px 0;
+    font-size: 25px;
+    color: var(--primary);
+}
+
+#home p {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 17px;
 }
 
 #home a {
     display: inline-block;
-    margin-top: 20px;
-    padding: 12px 25px;
-    background-color: #2563eb;
+    margin-top: 28px;
+    padding: 13px 28px;
+    background: var(--primary);
     color: white;
     text-decoration: none;
-    border-radius: 6px;
+    border-radius: 8px;
+    font-weight: 700;
+    box-shadow: var(--shadow);
 }
 
-/* About Section */
+#home a:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   6. ABOUT SECTION
+===================================== */
+
 #about {
-    background-color: white;
+    background: var(--surface);
 }
 
-#about h2,
-#projects h2,
-#contact h2 {
-    font-size: 30px;
-    margin-bottom: 20px;
+#about p {
+    max-width: 850px;
+}
+
+#about h3 {
+    margin-top: 25px;
+    margin-bottom: 10px;
 }
 
 #about ul {
-    margin: 15px 25px;
+    margin: 12px 25px;
+    color: var(--muted);
 }
 
-/* Projects */
+/* =====================================
+   7. PROJECTS SECTION
+===================================== */
+
 #projects {
-    background-color: #f4f6f9;
+    background: var(--bg);
 }
 
-/* Filter buttons */
 .filter-buttons {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
 }
 
 .filter-btn {
-    padding: 8px 18px;
-    border: 2px solid #2563eb;
-    background-color: white;
-    color: #2563eb;
-    border-radius: 6px;
-    font-size: 16px;
+    padding: 9px 18px;
+    border: 1px solid var(--primary);
+    background: var(--surface);
+    color: var(--primary);
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
 }
 
 .filter-btn:hover {
-    background-color: #dbeafe;
+    background: var(--surface-alt);
 }
 
 .filter-btn.active {
-    background-color: #2563eb;
+    background: var(--primary);
     color: white;
 }
 
 .project-container {
     display: flex;
-    gap: 20px;
+    gap: 22px;
     flex-wrap: wrap;
 }
 
 .project-card {
     flex: 1 1 250px;
-    background-color: white;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s;
+    background: var(--surface);
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .project-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.13);
 }
 
 .project-card h3 {
@@ -168,48 +297,130 @@ section {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin: 15px 0;
+    margin: 16px 0;
 }
 
 .project-tags li {
-    background-color: #dbeafe;
-    color: #172554;
+    background: var(--surface-alt);
+    color: var(--primary);
     font-size: 13px;
-    padding: 3px 10px;
+    padding: 4px 11px;
     border-radius: 999px;
+    font-weight: 600;
 }
 
 .project-link {
-    color: #2563eb;
-    font-weight: bold;
+    color: var(--primary);
+    font-weight: 700;
 }
 
 .project-note,
 .no-projects {
-    color: #666;
+    color: var(--muted);
 }
 
-/* Contact */
+/* =====================================
+   8. GITHUB REPOSITORIES
+===================================== */
+
+#github-repos {
+    background: var(--surface);
+}
+
+.repo-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    margin-top: 28px;
+}
+
+.repo-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.repo-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.repo-card h3 {
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.repo-card p {
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+}
+
+.repo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.repo-card a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.repo-card a:hover {
+    text-decoration: underline;
+}
+
+.repo-loading,
+.repo-error {
+    color: var(--muted);
+    padding: 20px 0;
+}
+
+/* =====================================
+   9. CONTACT SECTION
+===================================== */
+
 #contact {
-    background-color: white;
+    background: var(--surface);
 }
 
 #contact a {
-    color: #2563eb;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
 }
 
-/* Footer */
+#contact a:hover {
+    text-decoration: underline;
+}
+
+/* =====================================
+   10. FOOTER
+===================================== */
+
 footer {
-    background-color: #172554;
+    background: var(--header);
     color: white;
     text-align: center;
-    padding: 20px;
+    padding: 22px;
 }
 
-/* Responsive Design */
+/* =====================================
+   11. RESPONSIVE DESIGN
+===================================== */
 
-/* Tablet and below: show the hamburger menu */
 @media (max-width: 768px) {
+    header {
+        padding: 16px 6%;
+    }
+
     nav {
         flex-wrap: wrap;
     }
@@ -223,7 +434,7 @@ footer {
         flex-direction: column;
         width: 100%;
         gap: 0;
-        margin-top: 15px;
+        margin-top: 12px;
     }
 
     nav ul.open {
@@ -237,11 +448,18 @@ footer {
     }
 
     section {
-        padding: 50px 6%;
+        padding: 55px 6%;
+    }
+
+    #home {
+        padding: 80px 6%;
+    }
+
+    .theme-toggle {
+        padding: 8px 11px;
     }
 }
 
-/* Phones: stack project cards in one column */
 @media (max-width: 600px) {
     .project-container {
         flex-direction: column;
@@ -251,11 +469,15 @@ footer {
         flex: none;
     }
 
-    #home {
-        padding: 70px 6%;
+    section h2 {
+        font-size: 27px;
     }
 
     #home h1 {
-        font-size: 30px;
+        font-size: 32px;
+    }
+
+    .repo-container {
+        grid-template-columns: 1fr;
     }
 }
